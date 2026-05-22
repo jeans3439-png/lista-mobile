@@ -1,0 +1,470 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Compra Clara API",
+    "version": "1.0.0",
+    "description": "API para gerenciamento de listas, produtos, histórico, compartilhamento, autenticação e recursos premium."
+  },
+  "servers": [
+    {
+      "url": "https://api.compraclara.app"
+    }
+  ],
+  "paths": {
+    "/auth/email": {
+      "post": {
+        "summary": "Login por e-mail",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthEmailRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sessão criada"
+          }
+        }
+      }
+    },
+    "/lists": {
+      "get": {
+        "summary": "Lista todas as listas do usuário",
+        "responses": {
+          "200": {
+            "description": "Listas carregadas"
+          }
+        }
+      },
+      "post": {
+        "summary": "Cria nova lista de compras",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateListRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Lista criada"
+          }
+        }
+      }
+    },
+    "/lists/{listId}/items": {
+      "post": {
+        "summary": "Adiciona produto a uma lista",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ListId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Item criado"
+          }
+        }
+      }
+    },
+    "/lists/{listId}": {
+      "patch": {
+        "summary": "Edita nome ou recorrência da lista",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ListId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateListRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lista atualizada"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Exclui uma lista e seus itens",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ListId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Lista excluída"
+          }
+        }
+      }
+    },
+    "/lists/{listId}/share": {
+      "post": {
+        "summary": "Compartilha lista com outra pessoa",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ListId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareListRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Convite enviado"
+          }
+        }
+      }
+    },
+    "/items/{itemId}": {
+      "patch": {
+        "summary": "Atualiza item, incluindo comprado ou preço",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Item atualizado"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove item",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Item removido"
+          }
+        }
+      }
+    },
+    "/history": {
+      "get": {
+        "summary": "Retorna histórico de compras anteriores",
+        "responses": {
+          "200": {
+            "description": "Histórico carregado"
+          }
+        }
+      }
+    },
+    "/premium/reports/categories": {
+      "get": {
+        "summary": "Relatório premium de gastos por categoria",
+        "responses": {
+          "200": {
+            "description": "Relatório carregado"
+          }
+        }
+      }
+    },
+    "/market-prices/sources/{sourceId}": {
+      "get": {
+        "summary": "Retorna a fonte de preços configurada",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fonte carregada"
+          }
+        }
+      }
+    },
+    "/market-prices/estimate": {
+      "post": {
+        "summary": "Estima o valor médio de uma lista com base nos preços do supermercado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateListRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estimativa calculada"
+          }
+        }
+      }
+    },
+    "/market-prices/search": {
+      "post": {
+        "summary": "Pesquisa precos na internet por palavras-chave e retorna candidatos para validacao",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketPriceSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Candidatos encontrados"
+          }
+        }
+      }
+    },
+    "/notifications/push-subscriptions": {
+      "post": {
+        "summary": "Registra assinatura push do dispositivo",
+        "responses": {
+          "201": {
+            "description": "Assinatura registrada"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ListId": {
+        "name": "listId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "ItemId": {
+        "name": "itemId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "AuthEmailRequest": {
+        "type": "object",
+        "required": ["email"],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      },
+      "CreateListRequest": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "recurring": {
+            "type": "string",
+            "enum": ["none", "weekly", "monthly"]
+          }
+        }
+      },
+      "CreateItemRequest": {
+        "type": "object",
+        "required": ["name", "quantity", "unit"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "estimatedPrice": {
+            "type": "number"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "barcode": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateListRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "recurring": {
+            "type": "string",
+            "enum": ["none", "weekly", "monthly"]
+          }
+        }
+      },
+      "UpdateItemRequest": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "estimatedPrice": {
+            "type": "number"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "bought": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ShareListRequest": {
+        "type": "object",
+        "required": ["email"],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["viewer", "editor"]
+          }
+        }
+      },
+      "EstimateListRequest": {
+        "type": "object",
+        "required": ["sourceId", "items"],
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "example": "multi-market"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateItemRequest"
+            }
+          }
+        }
+      },
+      "MarketPriceSearchRequest": {
+        "type": "object",
+        "required": ["sourceId", "keywords", "item"],
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "example": "multi-market"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketPriceSource"
+            }
+          },
+          "storeUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "offersUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "item": {
+            "$ref": "#/components/schemas/CreateItemRequest"
+          }
+        }
+      },
+      "MarketPriceSource": {
+        "type": "object",
+        "required": ["id", "name", "storeUrl"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "pao-de-acucar"
+          },
+          "name": {
+            "type": "string",
+            "example": "Pao de Acucar"
+          },
+          "storeUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "offersUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "searchHint": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

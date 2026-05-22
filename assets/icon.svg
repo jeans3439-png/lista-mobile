@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Compra Clara">
+  <rect width="128" height="128" rx="28" fill="#f7faf6"/>
+  <path d="M28 41h74l-9 42H39L33 24H18" fill="none" stroke="#2f8c6b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 55h36M47 68h30" stroke="#f27a5e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="47" cy="98" r="8" fill="#25302c"/>
+  <circle cx="88" cy="98" r="8" fill="#25302c"/>
+  <path d="M91 28c8 0 14 6 14 14" fill="none" stroke="#4169e1" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2f8c6b">
+    <title>Compra Clara</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/styles.css?v=8">
+  </head>
+  <body>
+    <div class="app-layout">
+      <section class="mobile-shell" aria-label="Compra Clara">
+        <header class="app-header">
+          <div class="brand-lockup" aria-label="Compra Clara">
+            <img src="./assets/icon.svg" alt="" class="brand-mark">
+            <div>
+              <strong>Compra Clara</strong>
+              <span id="syncLabel">Sincronizando</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" type="button" data-action="open-auth" aria-label="Entrar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm7 9a7 7 0 0 0-14 0"/></svg>
+            </button>
+            <button class="icon-button" type="button" data-action="toggle-theme" aria-label="Alternar tela escura">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6.8 6.8 0 0 0 8.8 8.8A8 8 0 1 1 12 3Z"/></svg>
+            </button>
+            <button class="icon-button" type="button" data-action="go-admin" aria-label="Painel administrativo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><path d="M17 16l3 3 3-5"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main id="screen" class="screen" tabindex="-1"></main>
+
+        <nav class="tabbar" aria-label="Navegação principal">
+          <button type="button" data-tab="home" aria-label="Início">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+            <span>Início</span>
+          </button>
+          <button type="button" data-tab="list" aria-label="Lista">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            <span>Lista</span>
+          </button>
+          <button type="button" data-tab="market" aria-label="Modo supermercado">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-2 8H8L6 3H3"/><path d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+            <span>Mercado</span>
+          </button>
+          <button type="button" data-tab="history" aria-label="Histórico">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v6h6"/><path d="M12 7v5l3 2"/></svg>
+            <span>Histórico</span>
+          </button>
+          <button type="button" data-tab="premium" aria-label="Premium">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3 6 6 .8-4.5 4.4 1.1 6.3L12 17.5l-5.6 3 1.1-6.3L3 9.8 9 9z"/></svg>
+            <span>Premium</span>
+          </button>
+        </nav>
+      </section>
+
+      <aside id="desktopInsights" class="desktop-insights" aria-label="Resumo"></aside>
+    </div>
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div id="sheetContent"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./src/db.js?v=8"></script>
+    <script src="./src/api.js?v=8"></script>
+    <script src="./src/price-ai.js?v=8"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="./src/cloud-sync.js?v=4"></script>
+    <script src="./src/app.js?v=8"></script>
+  </body>
+</html>

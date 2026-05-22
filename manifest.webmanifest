@@ -1,0 +1,18 @@
+{
+  "name": "Compra Clara",
+  "short_name": "Compra Clara",
+  "description": "Lista de compras inteligente com voz, compartilhamento, histórico e controle de gastos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151f1b",
+  "theme_color": "#2f8c6b",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
